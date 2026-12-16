@@ -57,7 +57,11 @@ extract_biomass_main <- function(path, prefix = NULL, fg.file, txt = F, dt.times
     fg <- process_fg(fg.file)
     num <- length(fg$Code)
 
-    outputs.txt <- utils::read.table(paste0(path, "/",prefix, "_OUTBiomIndx.txt"), header = T)[,2:(num+1)]
+    txt.file <- paste0(path, "/", prefix, "_OUTBiomIndx.txt")
+    outputs.txt <- read_file_with_retry(
+      function() utils::read.table(txt.file, header = T)[,2:(num+1)],
+      description = paste("biomass text output", txt.file)
+    )
     code_indices <- match(names(outputs.txt), fg$Code)
     names(outputs.txt) <- fg$Name[code_indices]
 

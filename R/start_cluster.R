@@ -22,14 +22,17 @@
 #' \dontrun{
 #'   start_cluster(control = list(nCores = 4, maxit = 5))
 #' }
-start_cluster <- function(control){
+start_cluster <- function(control, objfn, forcing, observed, setup){
 
 cl <- parallel::makeCluster(control$nCores)
 doSNOW::registerDoSNOW(cl)
 
 # Objects required on each worker
-parallel::clusterExport(cl, varlist = c("control", "objfn", "forcing", "observed",
-                                        "setup",   "likelihood_function"))
+# send the variables and loaded libraries defined in the above to the nodes
+parallel::clusterExport(cl, c("control","objfn", "forcing", "observed", "setup", "minmaxt"), envir = environment())
+parallel::clusterEvalQ(cl, library("atlantiscalibration"))
+parallel::clusterEvalQ(cl, library("calibrar"))
+parallel::clusterEvalQ(cl, library("stringr"))
 
 # Libraries required on each worker
 for (pkg in c("atlantiscalibration", "calibrar", "stringr")){

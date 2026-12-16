@@ -21,6 +21,9 @@ open_catch_nc <- function(path, prefix = NULL) {
   # <prefix>_OUTCATCH.nc (e.g. -o AMPS_OUT.nc) or <prefix>CATCH.nc (e.g. -o outputSETAS.nc)
   nc.file <- file.path(path, paste0(prefix, "_OUTCATCH.nc"))
   if(!file.exists(nc.file)) nc.file <- file.path(path, paste0(prefix, "CATCH.nc"))
-  outputs.nc <- ncdf4::nc_open(nc.file)
+  outputs.nc <- read_file_with_retry(
+    function() ncdf4::nc_open(nc.file),
+    description = paste("catch NetCDF file", nc.file)
+  )
   return(outputs.nc)
 }

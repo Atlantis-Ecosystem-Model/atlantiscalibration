@@ -22,7 +22,7 @@ column per calibration parameter, with \code{1} if the parameter is
 calibrated for that group and \code{0} if not.  Parameter column names are
 matched without regard to case or surrounding spaces and renamed to
 \code{mum}, \code{BHalpha}, \code{BHbeta}, \code{KDENR}, \code{mfc},
-\code{mQ}, \code{mL}, \code{C} and \code{E}.
+\code{mQ}, \code{mL}, \code{C}, \code{E}, and \code{pprey}.
 }
 \examples{
 \dontrun{
