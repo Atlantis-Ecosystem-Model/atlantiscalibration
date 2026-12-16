@@ -10,7 +10,6 @@ run_model(
   variables,
   prefix,
   fg.file,
-  biom.indx,
   run.prm,
   dt.timeseries,
   param.file = "calibration-parameters.csv",
@@ -31,10 +30,6 @@ via \code{exp()} before use.}
 (e.g. \code{"outputFolder/AMPS"}).}
 
 \item{fg.file}{Character.  Name of the functional groups CSV file.}
-
-\item{biom.indx}{Character.  Relative path to the biomass index text file
-written by the run (e.g. \code{"outputFolder/AMPS_OUTBiomIndx.txt"}),
-used to detect whether the simulation completed.}
 
 \item{run.prm}{Character.  Name of the Atlantis run parameter file, used
 to read \code{tstop}.}

@@ -28,7 +28,7 @@ calibration.settings   = "calibration_settings_*.csv"
 #name of calibration parameters file, **do not change**
 calibration.parameters = "calibration-parameters-complete.csv"
 # parallel workers and model runs per generation
-n.Cores      = 16
+n.Cores      = 4
 # maximum number of generations; increase for production
 maxgen       = 3
 #name of folder where model configuration is saved **do not change**

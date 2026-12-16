@@ -3882,28 +3882,28 @@
         <GroupValue GroupName="PWN" AttributeValue="0.0"/>
       </Attribute>
       <Attribute AttributeName="InvertebrateGrowthRate" AttributeDescription="Invertebrate Growth Rate. These are corrected for temperature before use." AttributeUnits="mg N d-1" AttributeType="FloatArray" AttributeRecommendedValue="0.001 - 2.5">
-        <GroupValue GroupName="BFS" AttributeValue="0.025"/>
-        <GroupValue GroupName="BFF" AttributeValue="0.08"/>
+        <GroupValue GroupName="BFS" AttributeValue="0.0208375367454947"/>
+        <GroupValue GroupName="BFF" AttributeValue="0.0746447678527131"/>
         <GroupValue GroupName="BFD" AttributeValue="0.075"/>
-        <GroupValue GroupName="BG" AttributeValue="0.02"/>
+        <GroupValue GroupName="BG" AttributeValue="0.0144105311299888"/>
         <GroupValue GroupName="BMD" AttributeValue="0.05"/>
-        <GroupValue GroupName="BML" AttributeValue="0.016"/>
-        <GroupValue GroupName="BMS" AttributeValue="0.05"/>
-        <GroupValue GroupName="ZL" AttributeValue="0.01"/>
-        <GroupValue GroupName="BD" AttributeValue="0.02"/>
-        <GroupValue GroupName="MA" AttributeValue="2.9"/>
+        <GroupValue GroupName="BML" AttributeValue="0.0130489832179257"/>
+        <GroupValue GroupName="BMS" AttributeValue="0.0792826161934298"/>
+        <GroupValue GroupName="ZL" AttributeValue="0.0113663061462098"/>
+        <GroupValue GroupName="BD" AttributeValue="0.0238898476656534"/>
+        <GroupValue GroupName="MA" AttributeValue="1.85225402681442"/>
         <GroupValue GroupName="MB" AttributeValue="0.35"/>
-        <GroupValue GroupName="SG" AttributeValue="3.75"/>
-        <GroupValue GroupName="BC" AttributeValue="0.0125"/>
-        <GroupValue GroupName="ZG" AttributeValue="0.02"/>
-        <GroupValue GroupName="PL" AttributeValue="1.0"/>
+        <GroupValue GroupName="SG" AttributeValue="5.075517784617"/>
+        <GroupValue GroupName="BC" AttributeValue="0.0193950036825746"/>
+        <GroupValue GroupName="ZG" AttributeValue="0.0201009405043231"/>
+        <GroupValue GroupName="PL" AttributeValue="1.24049246069449"/>
         <GroupValue GroupName="DF" AttributeValue="0.0001"/>
-        <GroupValue GroupName="PS" AttributeValue="0.2"/>
-        <GroupValue GroupName="ZM" AttributeValue="0.05"/>
-        <GroupValue GroupName="ZS" AttributeValue="0.9"/>
-        <GroupValue GroupName="PB" AttributeValue="1.2"/>
-        <GroupValue GroupName="BB" AttributeValue="1.5"/>
-        <GroupValue GroupName="BO" AttributeValue="0.03"/>
+        <GroupValue GroupName="PS" AttributeValue="0.263219230744976"/>
+        <GroupValue GroupName="ZM" AttributeValue="0.0498863396608881"/>
+        <GroupValue GroupName="ZS" AttributeValue="0.945011363563501"/>
+        <GroupValue GroupName="PB" AttributeValue="1.0996931473057"/>
+        <GroupValue GroupName="BB" AttributeValue="1.67000595859545"/>
+        <GroupValue GroupName="BO" AttributeValue="0.0359979463315221"/>
         <GroupValue GroupName="DL" AttributeValue="0"/>
         <GroupValue GroupName="DR" AttributeValue="0"/>
         <GroupValue GroupName="DC" AttributeValue="0"/>
@@ -5366,28 +5366,28 @@
       <GroupValue GroupName="SG" AttributeValue="0.0000002"/>
     </Attribute>
     <Attribute AttributeName="FLAG_ML_T15" AttributeDescription="Linear mortality rate" AttributeUnits="d-1" AttributeType="FloatArray" ArrayLength="2">
-      <GroupValue GroupName="PL" AttributeValue="0.00002"/>
-      <GroupValue GroupName="PS" AttributeValue="0.00001"/>
+      <GroupValue GroupName="PL" AttributeValue="1.4995316234191e-05"/>
+      <GroupValue GroupName="PS" AttributeValue="1.04356184076346e-05"/>
       <GroupValue GroupName="MB" AttributeValue="0.0"/>
       <GroupValue GroupName="DF" AttributeValue="0.0"/>
-      <GroupValue GroupName="MA" AttributeValue="0.0000001"/>
+      <GroupValue GroupName="MA" AttributeValue="9.26973478074084e-08"/>
       <GroupValue GroupName="SG" AttributeValue="0"/>
-      <GroupValue GroupName="ZG" AttributeValue="0.000001"/>
-      <GroupValue GroupName="ZL" AttributeValue="0.0002"/>
-      <GroupValue GroupName="ZM" AttributeValue="0.0001"/>
-      <GroupValue GroupName="ZS" AttributeValue="0.000009"/>
+      <GroupValue GroupName="ZG" AttributeValue="1.58712526414753e-06"/>
+      <GroupValue GroupName="ZL" AttributeValue="0.000202089611040621"/>
+      <GroupValue GroupName="ZM" AttributeValue="9.07741362913179e-05"/>
+      <GroupValue GroupName="ZS" AttributeValue="1.50486709600943e-05"/>
       <GroupValue GroupName="BFS" AttributeValue="0.0"/>
       <GroupValue GroupName="BFF" AttributeValue="0.0"/>
       <GroupValue GroupName="BFD" AttributeValue="0.0"/>
-      <GroupValue GroupName="BD" AttributeValue="0.001"/>
-      <GroupValue GroupName="BC" AttributeValue="0.00005"/>
-      <GroupValue GroupName="BG" AttributeValue="0.0001"/>
-      <GroupValue GroupName="BMS" AttributeValue="0.00006"/>
-      <GroupValue GroupName="BML" AttributeValue="0.00007"/>
+      <GroupValue GroupName="BD" AttributeValue="0.00100667316757127"/>
+      <GroupValue GroupName="BC" AttributeValue="7.69798339666644e-05"/>
+      <GroupValue GroupName="BG" AttributeValue="9.86742838420111e-05"/>
+      <GroupValue GroupName="BMS" AttributeValue="5.12733030043078e-05"/>
+      <GroupValue GroupName="BML" AttributeValue="7.77616607204648e-05"/>
       <GroupValue GroupName="BMD" AttributeValue="0.000002"/>
-      <GroupValue GroupName="BO" AttributeValue="0.00000001"/>
-      <GroupValue GroupName="PB" AttributeValue="0.00001"/>
-      <GroupValue GroupName="BB" AttributeValue="0.00001"/>
+      <GroupValue GroupName="BO" AttributeValue="1.55257125200369e-08"/>
+      <GroupValue GroupName="PB" AttributeValue="8.02844552681896e-06"/>
+      <GroupValue GroupName="BB" AttributeValue="5.67717570467253e-06"/>
       <GroupValue GroupName="FPL" AttributeValue="9.00E-007&#9;2.00E-006"/>
       <GroupValue GroupName="FPS" AttributeValue="1.00E-008&#9;2.00E-008"/>
       <GroupValue GroupName="FPO" AttributeValue="1.25E-011&#9;1.25E-011"/>
@@ -5427,18 +5427,18 @@
       <GroupValue GroupName="PWN" AttributeValue="2"/>
     </Attribute>
     <Attribute AttributeName="FLAG_MQ_T15" AttributeDescription="Quadratic mortality rate" AttributeUnits="d-1" AttributeType="FloatArray" ArrayLength="2">
-      <GroupValue GroupName="ZG" AttributeValue="0.000005"/>
-      <GroupValue GroupName="ZL" AttributeValue="0.000001"/>
+      <GroupValue GroupName="ZG" AttributeValue="4.81874688634395e-06"/>
+      <GroupValue GroupName="ZL" AttributeValue="9.18064797992495e-07"/>
       <GroupValue GroupName="ZM" AttributeValue="0.0"/>
       <GroupValue GroupName="ZS" AttributeValue="0.0"/>
-      <GroupValue GroupName="BC" AttributeValue="0.0000001"/>
-      <GroupValue GroupName="BD" AttributeValue="0.0000003"/>
+      <GroupValue GroupName="BC" AttributeValue="9.95385477141242e-08"/>
+      <GroupValue GroupName="BD" AttributeValue="3.52491386842876e-07"/>
       <GroupValue GroupName="BO" AttributeValue="0.0"/>
-      <GroupValue GroupName="BFS" AttributeValue="1.0e-7"/>
-      <GroupValue GroupName="BFF" AttributeValue="1.0e-7"/>
+      <GroupValue GroupName="BFS" AttributeValue="8.2709182500226e-08"/>
+      <GroupValue GroupName="BFF" AttributeValue="1.21888423053173e-07"/>
       <GroupValue GroupName="BFD" AttributeValue="1.0e-6"/>
-      <GroupValue GroupName="BMS" AttributeValue="0.0000001"/>
-      <GroupValue GroupName="BML" AttributeValue="0.0000001"/>
+      <GroupValue GroupName="BMS" AttributeValue="1.00086331910145e-07"/>
+      <GroupValue GroupName="BML" AttributeValue="8.28313049466939e-08"/>
       <GroupValue GroupName="BMD" AttributeValue="0.0000001"/>
       <GroupValue GroupName="BG" AttributeValue="0.0"/>
       <GroupValue GroupName="CEP" AttributeValue="1.0e-10 1.0e-10"/>

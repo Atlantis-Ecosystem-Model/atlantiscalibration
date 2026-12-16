@@ -17,7 +17,10 @@
 #' }
 return_real_tstop <- function(path, txt.filename) {
   prm <- paste0(path, "/", txt.filename)
-  bio.lines <- utils::read.table(prm)
+  bio.lines <- read_file_with_retry(
+    function() utils::read.table(prm),
+    description = paste("biomass output", prm)
+  )
   last.raw <- length(bio.lines$V1)
   value <- as.numeric(bio.lines$V1[last.raw])
   return(value)

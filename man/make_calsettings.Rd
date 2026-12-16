@@ -11,7 +11,6 @@ make_calsettings(
   dt.timeseries,
   w.vector,
   biology.prm,
-  biom.indx,
   init.file,
   catch.file,
   run.prm,
@@ -35,9 +34,6 @@ in inputs/model_configuration/.  Must contain the columns \code{Code},
 
 \item{biology.prm}{Character. Name of the Atlantis biology parameter file in
 inputs/model_configuration/.}
-
-\item{biom.indx}{Character. Name of the Atlantis biomass index output file
-(\code{<prefix>_OUTBiomIndx.txt}), used to create biomass targets.}
 
 \item{init.file}{Character. Name of the Atlantis initial conditions NetCDF
 file, used to create weight-at-age and abundance targets.}
@@ -79,7 +75,6 @@ make_calsettings(fg.file       = "SETasGroupsDem.csv",
                  dt.timeseries = 5,
                  w.vector      = NULL,
                  biology.prm   = "VMPA_setas_biol_fishing_Trunk.prm",
-                 biom.indx     = "outputSETASBiomIndx.txt",
                  init.file     = "INIT_VMPA_Jan2015.nc",
                  catch.file    = "catch_timeseries.csv",
                  parameter.file = "parameter_table.csv")

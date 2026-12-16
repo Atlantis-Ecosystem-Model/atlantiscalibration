@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_calibration_targets.R
 \name{.read_abundance_iterations}
 \alias{.read_abundance_iterations}
-\title{Read abundance output from NetCDF files via biom.indx file}
+\title{Read abundance output from NetCDF files}
 \usage{
 .read_abundance_iterations(
   iteration_dirs,
@@ -12,6 +12,6 @@
 )
 }
 \description{
-Read abundance output from NetCDF files via biom.indx file
+Read abundance output from NetCDF files
 }
 \keyword{internal}

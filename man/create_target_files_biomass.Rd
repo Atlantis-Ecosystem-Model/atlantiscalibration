@@ -58,10 +58,6 @@ for that group.  Default: \code{"parameter_table.csv"}.}
 \code{inputs}, with columns \code{Code} and \code{flagrecruit}, as
 written by \code{\link{repro_option}}.  Default:
 \code{"reproduction-option.csv"}.}
-
-\item{biom.indx}{Character.  Path to the Atlantis biomass index text file
-(\code{<prefix>_OUTBiomIndx.txt}).  Required when
-\code{initial.conditions = TRUE}.  Default: \code{NULL}.}
 }
 \value{
 Invisibly, a named list with elements \code{settings} (calibration
@@ -120,13 +116,11 @@ in this case, as fishing is turned off.
 \examples{
 \dontrun{
   create_target_files_biomass(
-    biom.indx = "path/to/outputs/AMPS_OUTBiomIndx.txt",
     fg.file   = "path/to/PugetSoundAtlantisFunctionalGroups_2024.csv"
   )
 
   # Unfished scenario
   create_target_files_biomass(
-    biom.indx     = "path/to/outputs/AMPS_OUTBiomIndx.txt",
     fg.file       = "path/to/PugetSoundAtlantisFunctionalGroups_2024.csv",
     unfished      = TRUE
   )

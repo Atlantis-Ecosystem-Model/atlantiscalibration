@@ -20,10 +20,12 @@
 #'
 #' @examples
 #' \dontrun{
-#'   calibration <- read_calibration(...)
 #'   result <- run_calibration(calibration)
 #' }
 run_calibration <- function(calibration){
+
+
+  dir.create(here::here("RUN"))
 
   control  <- calibration$control
   objfn    <- calibration$objfn
@@ -31,38 +33,15 @@ run_calibration <- function(calibration){
   observed <- calibration$observed
   setup    <- calibration$setup
 
-  # creates a user defined likelihood function
-  minmaxt = function(obs, sim) {
-    output = -1e+6*sum(log(pmin((sim+1)/(obs[, 1]+1), 1)), na.rm=TRUE) +
-      1e+6*sum(log(pmax((sim+1)/(obs[, 2]+1), 1)), na.rm=TRUE)
-    return(output)
+  lbfgsb1 <- start_cluster(control, objfn, forcing, observed, setup)
+
+  # Save parameter files from final calibration run (i0 = best solution)
+  track.path <- calibration$track.path
+  if (!is.null(track.path)){
+    keep_track_prm(path = here::here("RUN", "i0"),
+                   track.path = track.path,
+                   files = c("calibration-parameters.csv"))
   }
-
-  # call the RMPI/Snow make cluster (note here that there are no arguments!)
-  NumberOfCluster <- control$nCores
-  cl <-  parallel::makeCluster(NumberOfCluster)
-
-  # call the registerDoSNOW function instead of the registerDoParallel
-  doSNOW::registerDoSNOW (cl)
-
-  # send the variables and loaded libraries defined in the above to the nodes
-  parallel::clusterExport(cl, c("control","objfn", "forcing", "observed", "setup", "minmaxt"), envir = environment())
-  parallel::clusterEvalQ(cl, library("atlantiscalibration"))
-  parallel::clusterEvalQ(cl, library("calibrar"))
-  parallel::clusterEvalQ(cl, library("stringr"))
-
-  # run the calibration
-
-  lbfgsb1 = calibrar::calibrate(par=forcing['paropt'], fn=objfn,
-                                method='AHR-ES',
-                                lower=forcing['parmin'],
-                                upper=forcing['parmax'],
-                                phases=forcing['parphase'],
-                                control=control, parallel = TRUE)
-
-  # stop the cluster
-  parallel::stopCluster(cl)
-
 
   return(lbfgsb1)
 

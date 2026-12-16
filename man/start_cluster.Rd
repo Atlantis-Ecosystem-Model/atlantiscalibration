@@ -4,7 +4,7 @@
 \alias{start_cluster}
 \title{Start a parallel cluster and run the calibration}
 \usage{
-start_cluster(control)
+start_cluster(control, objfn, forcing, observed, setup)
 }
 \arguments{
 \item{control}{A named list of calibration control parameters passed to
