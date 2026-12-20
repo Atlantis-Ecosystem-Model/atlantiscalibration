@@ -113,11 +113,6 @@ It is best to calibrate one parameter per sensitive process.  Rules for use:
 The recruitment option of each group is read from the biology parameter file.
 All the initial setup steps are performed together with `setup_calibration()`:
 
-```{r setup-calibration}
-# setup_calibration() reads all settings from inputs/settings_file.txt
-atlantiscalibration::setup_calibration()
-```
-
 This function performs the following steps in sequence:
 
 1. Verifies and displays the shell script configuration (files used for biology, harvest, run parameters, etc.)
@@ -204,7 +199,10 @@ calibrar copies the `master` directory to a new directory under `run` for
 each model run, so `master` must contain all the files needed to run the
 model, and the arguments of `run_model()` are file names relative to it.
 
-```{r read-calibration}
+```{r setup-calibration}
+# setup_calibration() reads all settings from inputs/settings_file.txt
+atlantiscalibration::setup_calibration()
+
 calibration <- atlantiscalibration::read_calibration(
   calibration.settings,  
   calibration.parameters, 

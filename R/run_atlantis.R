@@ -14,7 +14,7 @@
 #'
 #' @examples
 #' \dontrun{
-#'   run_atlantis(path = "/home/atlantis/runs/run01", sh.file = "amps_cal.sh")
+#'   run_atlantis(path = "/path/to/atlantis/run", sh.file = "run_model.sh")
 #' }
 run_atlantis <- function(path, sh.file) {
   system(paste0("cd ", path, "; sudo flip -uv *; sudo chmod +x ", sh.file, "; sudo sh ./", sh.file), wait = TRUE)

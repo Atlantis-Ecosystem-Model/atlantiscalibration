@@ -6,14 +6,14 @@
 #'
 #' @param path Character.  Path to the directory containing Atlantis outputs.
 #' @param prefix Character.  Prefix of the Atlantis configuration (e.g.
-#'   \code{"AMPS"}).  Required; stops with an error if \code{NULL}.
+#'   \code{"outputPrefix"}).  Required; stops with an error if \code{NULL}.
 #'
 #' @return An open \code{ncdf4} connection object.
 #' @export
 #'
 #' @examples
 #' \dontrun{
-#'   catch.nc <- open_catch_nc(path = "path/to/atlantis/outputs", prefix = "AMPS")
+#'   catch.nc <- open_catch_nc(path = "path/to/atlantis/outputs", prefix = "outputPrefix")
 #'   ncdf4::nc_close(catch.nc)
 #' }
 open_catch_nc <- function(path, prefix = NULL) {

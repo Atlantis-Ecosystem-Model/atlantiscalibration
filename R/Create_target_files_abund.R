@@ -35,7 +35,7 @@
 #' @examples
 #' \dontrun{
 #'   create_target_files_abund(
-#'     init.file = here::here("inputs", "model_configuration", "AMPS_2024.nc")
+#'     init.file = here::here("inputs", "model_configuration", "initial_conditions.nc")
 #'   )
 #' }
 create_target_files_abund <- function(init.file,

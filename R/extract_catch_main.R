@@ -8,7 +8,7 @@
 #'
 #' @param path Character.  Path to the directory containing Atlantis outputs.
 #' @param prefix Character.  Prefix of the Atlantis configuration (e.g.
-#'   \code{"AMPS"}).
+#'   \code{"outputPrefix"}).
 #' @param fg.file Character.  Path to the functional groups CSV file.
 #' @param dt.timeserie Integer.  Number of time steps in the run, used to
 #'   size the zero-filled catch vectors when \code{fishery = FALSE}.
@@ -25,8 +25,8 @@
 #' \dontrun{
 #'   catch <- extract_catch_main(
 #'     path         = "path/to/atlantis/outputs",
-#'     prefix       = "AMPS",
-#'     fg.file      = "PugetSoundAtlantisFunctionalGroups.csv",
+#'     prefix       = "outputPrefix",
+#'     fg.file      = "path/to/functional_groups.csv",
 #'     dt.timeserie = 50,
 #'     fishery      = TRUE
 #'   )

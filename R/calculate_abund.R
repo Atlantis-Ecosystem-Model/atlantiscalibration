@@ -11,8 +11,8 @@
 #'
 #' @examples
 #' \dontrun{
-#'   outputs.nc <- open_main_nc(path = "path/to/atlantis/outputs", prefix = "AMPS")
-#'   calculate_abund(ncdf4::ncvar_get(outputs.nc, "Planktiv_S_Fish1_Nums"))
+#'   outputs.nc <- open_main_nc(path = "path/to/atlantis/outputs", prefix = "outputPrefix")
+#'   calculate_abund(ncdf4::ncvar_get(outputs.nc, "GroupName_Age_Nums"))
 #' }
 calculate_abund <- function(abund_array) {
   return(apply(abund_array , 3, sum, na.rm = TRUE))

@@ -38,7 +38,7 @@
 #' @examples
 #' \dontrun{
 #'   create_target_files_waa(
-#'     init.file = here::here("inputs", "model_configuration", "AMPS_2024.nc")
+#'     init.file = here::here("inputs", "model_configuration", "initial_conditions.nc")
 #'   )
 #' }
 create_target_files_waa <- function(init.file,

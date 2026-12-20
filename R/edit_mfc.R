@@ -17,9 +17,9 @@
 #'
 #' @examples
 #' \dontrun{
-#'   harvest.lines <- readLines("AMPSharvest.prm")
-#'   harvest.lines <- edit_param_mfc(harvest.lines, factor = 0.5, species = "CHY")
-#'   writeLines(harvest.lines, "AMPSharvest.prm")
+#'   harvest.lines <- readLines("model_harvest.prm")
+#'   harvest.lines <- edit_param_mfc(harvest.lines, factor = 0.5, species = "GroupCode")
+#'   writeLines(harvest.lines, "model_harvest.prm")
 #' }
 edit_param_mfc = function(harvest.lines, factor, species){
 

@@ -8,7 +8,7 @@
 #'
 #' @param path Character.  Path to the Atlantis run directory.
 #' @param prefix Character.  Prefix of the Atlantis configuration files (e.g.
-#'   \code{"AMPS"} for Puget Sound).
+#'   \code{"outputPrefix"}).
 #' @param fg.file Character.  Path to the functional groups CSV file.
 #' @param fishery Logical.  Whether fishing is turned on in the model.
 #' @param spatial Logical.  Read the data per polygon.  Only \code{FALSE} is
@@ -16,10 +16,12 @@
 #' @param N_only Logical.  If \code{TRUE}, only read the raw nitrogen biomass
 #'   (see \code{\link{extract_Nbiomass_main}}).  Default: \code{FALSE}.
 #' @param txt.filename Character.  Path to the biomass index text file,
-#'   relative to \code{path}.  Default:
-#'   \code{"outputFolder/AMPS_OUTBiomIndx.txt"} (Puget Sound).
+#'   relative to \code{path}.  If \code{NULL} (default), automatically generated
+#'   from \code{prefix} using pattern: \code{<prefix>BiomIndx.txt}.
+#'   Falls back to searching for files matching \code{*BiomIndx.txt} pattern.
 #' @param run.filename Character.  Name of the run parameter file, relative to
-#'   \code{path}.  Default: \code{"PugetSound_run.prm"} (Puget Sound).
+#'   \code{path}.  If \code{NULL} (default), automatically located by searching
+#'   for files containing \code{_run_} in the filename.
 #' @param dt.timeserie Integer.  Number of time steps in each indicator when
 #'   the run crashed; all values are set to zero.  Default: \code{2}.
 #' @param ... Not used.
@@ -33,15 +35,32 @@
 #' @examples
 #' \dontrun{
 #'   outputs <- read_atlantis(path    = "path/to/atlantis/run",
-#'                            prefix  = "AMPS",
-#'                            fg.file = "PugetSoundAtlantisFunctionalGroups.csv",
+#'                            prefix  = "outputPrefix",
+#'                            fg.file = "path/to/functional_groups.csv",
 #'                            fishery = TRUE)
 #' }
 read_atlantis <- function(path, prefix = NULL, fg.file, fishery, spatial = F, N_only = F,
-                         txt.filename = "outputFolder/AMPS_OUTBiomIndx.txt",
-                         run.filename = "PugetSound_run.prm",
+                         txt.filename = NULL,
+                         run.filename = NULL,
                          dt.timeserie = 2, ...) {
   if(!dir.exists(path)) stop("The output directory does not exist.")
+
+  # Generate filenames using pattern matching if not provided
+  if (is.null(txt.filename)) {
+    # Search for any file matching pattern "*BiomIndx.txt"
+    txt.filename <- get_biomass_txt_filename(path)
+    if (is.null(txt.filename)) {
+      stop("Could not find biomass output file matching pattern *BiomIndx.txt. Provide explicit txt.filename or ensure model outputs follow naming convention: *BiomIndx.txt")
+    }
+  }
+
+  if (is.null(run.filename)) {
+    # Generic pattern: Look for file with "_run_" in the name
+    run.filename <- get_run_filename(path)
+    if (is.null(run.filename)) {
+      stop("Could not find run parameter file. Provide explicit run.filename or ensure run file contains '_run_' in the filename.")
+    }
+  }
 
   print("Reading Atlantis outputs")
 

@@ -38,9 +38,9 @@
 #'
 #' @examples
 #' \dontrun{
-#'   bio.lines <- readLines("AMPSbioparam.prm")
+#'   bio.lines <- readLines("model_bioparam.prm")
 #'   new.mum <- matrix(0.01, nrow = 2, ncol = 10,
-#'                     dimnames = list(c("CHY", "COH"), NULL))
+#'                     dimnames = list(c("Group1", "Group2"), NULL))
 #'   bio.lines <- edit_param_mum_group_age(bio.lines, new.mum)
 #' }
 edit_param_mum_group_age <- function(bio.lines, new.mum, overwrite = F,new.file.name,single.group = F, vector.size = 10,

@@ -5,7 +5,7 @@
 #'
 #' @param path Character.  Path to the Atlantis run directory.
 #' @param txt.filename Character.  Relative path to the biomass index text file
-#'   (e.g. \code{"outputFolder/AMPS_OUTBiomIndx.txt"}).
+#'   (e.g. \code{"outputFolder/outputPrefixBiomIndx.txt"}).
 #'
 #' @return Numeric.  The last time step value recorded in the output file.
 #' @export
@@ -13,7 +13,7 @@
 #' @examples
 #' \dontrun{
 #'   return_real_tstop(path         = "path/to/atlantis/run",
-#'                     txt.filename = "outputFolder/AMPS_OUTBiomIndx.txt")
+#'                     txt.filename = "outputFolder/outputPrefixBiomIndx.txt")
 #' }
 return_real_tstop <- function(path, txt.filename) {
   prm <- paste0(path, "/", txt.filename)

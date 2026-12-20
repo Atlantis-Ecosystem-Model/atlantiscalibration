@@ -10,13 +10,13 @@
 #' \code{setup} and \code{likelihood_function} being present in the calling
 #' environment.
 #'
+#' @export
 #' @param control A named list of calibration control parameters passed to
 #'   \code{\link[calibrar]{calibrate}}.  Must contain at minimum
 #'   \code{nCores} (integer, number of parallel workers).
 #'
 #' @return Called for its side effect of running the calibration.  The result
 #'   of \code{\link[calibrar]{calibrate}} is not returned.
-#' @keywords internal
 #'
 #' @examples
 #' \dontrun{

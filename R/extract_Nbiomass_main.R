@@ -8,7 +8,7 @@
 #'
 #' @param path Character.  Path to the directory containing Atlantis outputs.
 #' @param prefix Character.  Prefix of the Atlantis configuration (e.g.
-#'   \code{"AMPS"}).
+#'   \code{"outputPrefix"}).
 #' @param fg.file Character.  Path to the functional groups CSV file (must
 #'   contain at minimum \code{Name} and \code{IsTurnedOn} columns).
 #'
@@ -21,8 +21,8 @@
 #' \dontrun{
 #'   nbiomass <- extract_Nbiomass_main(
 #'     path    = "path/to/atlantis/outputs",
-#'     prefix  = "AMPS",
-#'     fg.file = "PugetSoundAtlantisFunctionalGroups.csv"
+#'     prefix  = "outputPrefix",
+#'     fg.file = "path/to/functional_groups.csv"
 #'   )
 #' }
 extract_Nbiomass_main <- function(path, prefix = NULL, fg.file){

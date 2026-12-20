@@ -15,8 +15,8 @@
 #' \dontrun{
 #'   abund_all <- extract_abund_main(
 #'     path    = "path/to/atlantis/outputs",
-#'     prefix  = "AMPS",
-#'     fg.file = "PugetSoundAtlantisFunctionalGroups.csv"
+#'     prefix  = "outputPrefix",
+#'     fg.file = "path/to/functional_groups.csv"
 #'   )
 #' }
 extract_abund_main <- function(path, prefix = NULL, fg.file){

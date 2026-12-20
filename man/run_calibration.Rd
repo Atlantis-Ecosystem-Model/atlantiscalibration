@@ -28,7 +28,6 @@ regardless of whether optimisation succeeds or fails.
 }
 \examples{
 \dontrun{
-  calibration <- read_calibration(...)
   result <- run_calibration(calibration)
 }
 }

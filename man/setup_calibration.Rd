@@ -42,13 +42,6 @@ If \code{NULL}, read from settings file.}
 \item{w.vector}{Data frame. Optional custom weights with columns \code{"Code"}
 and \code{"weight_new"}. If \code{NULL}, default weights are used.}
 
-<<<<<<< HEAD
-=======
-\item{biom.indx}{Character. Name of the Atlantis biomass index output file
-(\code{<prefix>_OUTBiomIndx.txt}), used to create biomass targets.
-If \code{NULL}, read from settings file.}
-
->>>>>>> 4ba377253289e803b6f6bbf6de0c2bd7dc438f58
 \item{init.file}{Character. Name of the Atlantis initial conditions NetCDF
 file, used to create weight-at-age and abundance targets.
 If \code{NULL}, read from settings file.}

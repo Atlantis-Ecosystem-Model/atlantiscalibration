@@ -34,17 +34,23 @@ keep_track_prm <- function(path, track.path, files){
   run.dir <- basename(normalizePath(path))
   run <- if (grepl("^i[0-9]+$", run.dir)) as.integer(sub("^i", "", run.dir)) else 0L
 
-  # Iteration from the counter of runs in this directory
-  counter.file <- file.path(path, ".iteration")
-  iteration <- if (file.exists(counter.file)) as.integer(readLines(counter.file, n = 1)) + 1L else 1L
-  writeLines(as.character(iteration), counter.file)
+  # For i0, read iteration from RUN/i0/.iteration
+  # For other cases, read and increment iteration from path/.iteration
+  if (run == 0 && grepl("^i0$", run.dir)) {
+    iteration.file <- file.path(here::here("RUN", "i0"), ".iteration")
+    iteration <- if (file.exists(iteration.file)) as.integer(readLines(iteration.file, n = 1)) else 1L
+  } else {
+    counter.file <- file.path(path, ".iteration")
+    iteration <- if (file.exists(counter.file)) as.integer(readLines(counter.file, n = 1)) + 1L else 1L
+    writeLines(as.character(iteration), counter.file)
+  }
 
   # i0 is the evaluation of the best solution at the end of each phase
-  folder <- if (run == 0 && grepl("^i0$", run.dir)) "final_%03d" else "iteration_%03d"
-  iteration.path <- file.path(track.path, sprintf(folder, iteration))
+  folder <- if (run == 0 && grepl("^i0$", run.dir)) sprintf("final_%02d", iteration) else sprintf("iteration_%03d", iteration)
+  iteration.path <- file.path(track.path, folder)
   dir.create(iteration.path, showWarnings = FALSE, recursive = TRUE)
 
-  saved <- file.path(iteration.path, sprintf("run_%03d_%s", run, basename(files)))
+  saved <- file.path(iteration.path, sprintf("iter_%03d_%s", iteration, basename(files)))
   file.copy(file.path(path, files), saved, overwrite = TRUE)
 
   invisible(saved)

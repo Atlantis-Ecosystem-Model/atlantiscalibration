@@ -25,7 +25,9 @@
 run_calibration <- function(calibration){
 
 
-  dir.create(here::here("RUN"))
+  run_dir <- here::here("RUN")
+  dir.create(run_dir, showWarnings = FALSE)
+  Sys.chmod(run_dir, mode = "0777", use_umask = FALSE)
 
   control  <- calibration$control
   objfn    <- calibration$objfn
@@ -33,14 +35,23 @@ run_calibration <- function(calibration){
   observed <- calibration$observed
   setup    <- calibration$setup
 
-  lbfgsb1 <- start_cluster(control, objfn, forcing, observed, setup)
+  lbfgsb1 <- atlantiscalibration::start_cluster(control, objfn, forcing, observed, setup)
+
+  # Ensure all RUN subdirectories have proper read/write permissions
+  run_dirs <- list.dirs(run_dir, recursive = TRUE, full.names = TRUE)
+  for (dir in run_dirs) {
+    tryCatch(Sys.chmod(dir, mode = "0777", use_umask = FALSE), error = function(e) invisible(NULL))
+  }
 
   # Save parameter files from final calibration run (i0 = best solution)
   track.path <- calibration$track.path
   if (!is.null(track.path)){
-    keep_track_prm(path = here::here("RUN", "i0"),
-                   track.path = track.path,
-                   files = c("calibration-parameters.csv"))
+    all_files <- list.files(here::here("RUN", "i0"), full.names = FALSE, recursive = FALSE)
+    if (length(all_files) > 0) {
+      keep_track_prm(path = here::here("RUN", "i0"),
+                     track.path = track.path,
+                     files = all_files)
+    }
   }
 
   return(lbfgsb1)

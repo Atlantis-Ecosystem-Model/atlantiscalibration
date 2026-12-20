@@ -19,9 +19,9 @@
 #'
 #' @examples
 #' \dontrun{
-#'   bio.lines <- readLines("AMPSbioparam.prm")
-#'   bio.lines <- edit_param_sp(bio.lines, param = "mum", factor = 1.1, species = "CHY")
-#'   writeLines(bio.lines, "AMPSbioparam.prm")
+#'   bio.lines <- readLines("model_bioparam.prm")
+#'   bio.lines <- edit_param_sp(bio.lines, param = "mum", factor = 1.1, species = "GroupCode")
+#'   writeLines(bio.lines, "model_bioparam.prm")
 #' }
 edit_param_sp = function(bio.lines, param, factor, species){
   if (tolower(param) == "mum"){

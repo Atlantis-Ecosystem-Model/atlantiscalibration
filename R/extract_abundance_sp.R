@@ -17,8 +17,8 @@
 #' \dontrun{
 #'   abund_chy <- extract_abundance_sp(
 #'     path    = "path/to/atlantis/outputs",
-#'     prefix  = "AMPS",
-#'     species = "CHY"
+#'     prefix  = "outputPrefix",
+#'     species = "GroupCode"
 #'   )
 #' }
 extract_abundance_sp <- function(path, prefix = NULL, species){

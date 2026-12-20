@@ -32,4 +32,3 @@ environment.
   start_cluster(control = list(nCores = 4, maxit = 5))
 }
 }
-\keyword{internal}

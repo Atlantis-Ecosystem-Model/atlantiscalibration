@@ -8,7 +8,7 @@
 #'
 #' @param path Character.  Path to the directory containing Atlantis outputs.
 #' @param prefix Character.  Prefix of the Atlantis configuration (e.g.
-#'   \code{"AMPS"}).
+#'   \code{"outputPrefix"}).
 #'
 #' @return A named list with one element per \code{_Nums} variable in the
 #'   NetCDF.  Each element is a numeric vector of total individuals summed
@@ -19,7 +19,7 @@
 #' \dontrun{
 #'   abund <- extract_abundance_grp(
 #'     path   = "path/to/atlantis/outputs",
-#'     prefix = "AMPS"
+#'     prefix = "outputPrefix"
 #'   )
 #' }
 extract_abundance_grp <- function(path, prefix = NULL){

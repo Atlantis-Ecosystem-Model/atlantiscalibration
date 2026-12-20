@@ -12,7 +12,7 @@
 #'
 #' @param path Character.  Path to the directory containing Atlantis outputs.
 #' @param prefix Character.  Prefix of the Atlantis configuration (e.g.
-#'   \code{"AMPS"}).
+#'   \code{"outputPrefix"}).
 #'
 #' @return A named list with one element per age-class group.  Each element is
 #'   a numeric vector of mean individual weight (tonnes wet weight), one value
@@ -23,7 +23,7 @@
 #' \dontrun{
 #'   waa <- extract_waa(
 #'     path   = "path/to/atlantis/outputs",
-#'     prefix = "AMPS"
+#'     prefix = "outputPrefix"
 #'   )
 #' }
 extract_waa <- function(path, prefix = NULL){ #TODO: delete boundary boxes automatically

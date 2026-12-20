@@ -13,7 +13,6 @@ run_model(
   run.prm,
   dt.timeseries,
   param.file = "calibration-parameters.csv",
-  track.path = NULL,
   ...
 )
 }
@@ -39,11 +38,6 @@ to read \code{tstop}.}
 \item{param.file}{Character.  Name of the CSV file written with the
 back-transformed parameter values at each run.  Default:
 \code{"calibration-parameters.csv"}.}
-
-\item{track.path}{Character.  Absolute path of the folder where the
-parameter files used in each run are saved (see
-\code{\link{keep_track_prm}}).  If \code{NULL} (default), they are not
-saved.}
 
 \item{...}{Other arguments passed by \pkg{calibrar} (e.g. \code{forcing}),
 not used.}

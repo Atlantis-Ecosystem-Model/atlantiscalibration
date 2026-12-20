@@ -21,10 +21,10 @@
 #'
 #' @examples
 #' \dontrun{
-#'   outputs.nc <- open_main_nc(path = "path/to/atlantis/outputs", prefix = "AMPS")
-#'   fg <- process_fg("PugetSoundAtlantisFunctionalGroups.csv")
-#'   biomass <- calculate_biomass(ncdf4::ncvar_get(outputs.nc, "CHY_N"),
-#'                                fg.file = fg, name = "CHY_N",
+#'   outputs.nc <- open_main_nc(path = "path/to/atlantis/outputs", prefix = "outputPrefix")
+#'   fg <- process_fg("path/to/functional_groups.csv")
+#'   biomass <- calculate_biomass(ncdf4::ncvar_get(outputs.nc, "GroupName_N"),
+#'                                fg.file = fg, name = "GroupName_N",
 #'                                outputs.nc = outputs.nc)
 #' }
 calculate_biomass <- function(biomass_array, fg.file, name, outputs.nc) {

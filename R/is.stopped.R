@@ -6,7 +6,7 @@
 #'
 #' @param path Character.  Path to the Atlantis run directory.
 #' @param txt.filename Character.  Relative path to the biomass index text file
-#'   (e.g. \code{"outputFolder/AMPS_OUTBiomIndx.txt"}).
+#'   (e.g. \code{"outputFolder/outputPrefixBiomIndx.txt"}).
 #' @param run.filename Character.  Name of the run parameter file relative to
 #'   \code{path} (e.g. \code{"PugetSound_run.prm"}).
 #'
@@ -17,8 +17,8 @@
 #' @examples
 #' \dontrun{
 #'   is.stopped(path         = "path/to/atlantis/run",
-#'              txt.filename = "outputFolder/AMPS_OUTBiomIndx.txt",
-#'              run.filename = "PugetSound_run.prm")
+#'              txt.filename = "outputFolder/outputPrefixBiomIndx.txt",
+#'              run.filename = "model_run_config.prm")
 #' }
 is.stopped <- function(path, txt.filename, run.filename) {
 

@@ -55,7 +55,7 @@
 #' @param variables Character vector.  Names of the calibration targets
 #'   (\code{setup$variable}), which are the names of the returned list.
 #' @param prefix Character.  Prefix path for the Atlantis NetCDF output files
-#'   (e.g. \code{"outputFolder/AMPS"}).
+#'   (e.g. \code{"outputFolder/outputPrefix"}).
 #' @param fg.file Character.  Name of the functional groups CSV file.
 #' @param run.prm Character.  Name of the Atlantis run parameter file, used
 #'   to read \code{tstop}.

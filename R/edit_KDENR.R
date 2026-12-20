@@ -18,9 +18,9 @@
 #'
 #' @examples
 #' \dontrun{
-#'   bio.lines <- readLines("AMPSbioparam.prm")
-#'   bio.lines <- edit_param_KDENR_sp(bio.lines, factor = 1.5, species = "CHY")
-#'   writeLines(bio.lines, "AMPSbioparam.prm")
+#'   bio.lines <- readLines("model_bioparam.prm")
+#'   bio.lines <- edit_param_KDENR_sp(bio.lines, factor = 1.5, species = "GroupCode")
+#'   writeLines(bio.lines, "model_bioparam.prm")
 #' }
 edit_param_KDENR_sp = function(bio.lines, factor, species){
 
